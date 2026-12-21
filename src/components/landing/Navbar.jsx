@@ -40,7 +40,7 @@ export default function Navbar() {
       <div className="max-w-5xl mx-auto px-8 h-16 md:h-20 md:px-12 flex items-center justify-between">
         <a href="#" className="flex items-center shrink-0">
           <img
-            src="https://media.base44.com/images/public/69b591daf6da87ce28f820e7/2a0ae168a_zynclo-logo-clean.svg"
+            src="/assets/zynclo-logo-clean.svg"
             alt="Zynclo"
             className="h-10 w-auto md:h-16 dark:hidden"
           />

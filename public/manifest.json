@@ -5,5 +5,7 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#000000",
-  "icons": []
+  "icons": [
+    { "src": "/assets/zynclo-icon.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
 }

@@ -5,7 +5,7 @@ import About from "../components/landing/About";
 import Support from "../components/landing/Support";
 import Footer from "../components/landing/Footer";
 
-const APP_ICON_URL = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69b591daf6da87ce28f820e7/f2ff9b2d7_pp-app-logo.png";
+const APP_ICON_URL = "/assets/pp-app-logo.png";
 
 export default function Home() {
   useEffect(() => {
