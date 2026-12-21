@@ -9,7 +9,7 @@ export const DEFAULT_STATUS = "On hold";
 
 // SHA-256 of the /tickets password. A hash keeps the password itself out of the
 // shipped JS, but this check runs in the browser, so on its own it is only a screen.
-const PASSWORD_SHA256 = "75ca1baec3f3382989affc4cadb0cc93f47e946b247e3a655c6b36d43e64dd2a";
+const PASSWORD_SHA256 = "4964c53ca6b4a53d312d49114e53eb7667fcbe1296a8541643d4c684a77aa8d4";
 
 // Optional: the admin Redis token encrypted with the password (see
 // scripts/encrypt-admin-token.mjs). When set, the password is what unlocks the
