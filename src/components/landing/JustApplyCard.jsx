@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Smartphone, FileText, Zap, Bell, BarChart2, Globe } from "lucide-react";
+import { Sparkles, FileText, Zap, Bell, BarChart2, Globe } from "lucide-react";
 
 const features = [
   { icon: FileText, label: "Tailored resume + cover letter in your own template" },

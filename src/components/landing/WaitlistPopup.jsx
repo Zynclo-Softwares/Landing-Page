@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Redis } from "@upstash/redis";
-import { Mail, User, Users, CheckCircle2, ArrowRight, X, Sparkles, Zap } from "lucide-react";
+import { Mail, User, Users, CheckCircle2, ArrowRight, X, Sparkles } from "lucide-react";
 
 const redis = new Redis({
   url: "https://musical-zebra-80134.upstash.io",
@@ -31,7 +31,7 @@ export default function WaitlistPopup({ open, onClose }) {
   const [androidCount, setAndroidCount] = useState(null);
   const [showWhyImage, setShowWhyImage] = useState(false);
 
-const GOOGLE_PLAY_IMG = "/assets/google-play-production-requirements.png";
+  const GOOGLE_PLAY_IMG = "/assets/google-play-production-requirements.png";
 
   useEffect(() => {
     if (open) {

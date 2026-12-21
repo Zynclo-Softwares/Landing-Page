@@ -10,21 +10,17 @@ const APP_ICON_URL = "/assets/pp-app-logo.png";
 export default function Home() {
   useEffect(() => {
     const scrollTo = sessionStorage.getItem("scrollTo");
-    if (scrollTo) {
-      sessionStorage.removeItem("scrollTo");
-      setTimeout(() => {
-        const el = document.getElementById(scrollTo);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 200);
-      return;
-    }
     const hash = window.location.hash;
-    if (hash) {
-      setTimeout(() => {
-        const el = document.querySelector(hash);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    }
+    if (!scrollTo && !/^#[A-Za-z][\w-]*$/.test(hash)) return;
+
+    const id = scrollTo || hash.slice(1);
+    const timer = setTimeout(() => {
+      if (scrollTo) sessionStorage.removeItem("scrollTo");
+      else if (window.location.hash !== hash) return;
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, scrollTo ? 200 : 100);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (

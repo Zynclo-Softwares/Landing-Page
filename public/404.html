@@ -5,12 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zynclo</title>
     <script>
-      // GitHub Pages SPA fix: redirect to index.html preserving the path
-      var path = window.location.pathname;
-      var search = window.location.search;
-      var hash = window.location.hash;
-      var redirectUrl = '/?p=' + encodeURIComponent(path) + (search ? '&q=' + encodeURIComponent(search.slice(1)) : '') + (hash ? '#' + hash.slice(1) : '');
-      window.location.replace(redirectUrl);
+      // Hand the full deep link to HashRouter at the site root.
+      window.location.replace('/#' + location.pathname + location.search + location.hash);
     </script>
   </head>
   <body></body>
