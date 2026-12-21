@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Lock, RefreshCw, Trash2, Mail, Inbox, LogOut } from "lucide-react";
+import { ArrowLeft, ChevronDown, Lock, RefreshCw, Trash2, Mail, Inbox, LogOut } from "lucide-react";
 import ThemeToggle from "../components/theme/ThemeToggle";
 import {
   STATUSES,
@@ -129,19 +129,25 @@ function TicketCard({ ticket, onStatus, onDelete, busy }) {
       <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-wrap break-words mb-4">{ticket.message}</p>
       <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
         <span className="text-xs text-slate-400 dark:text-slate-500 mr-auto">{formatDate(ticket.submitted_at)}</span>
-        <select
-          value={ticket.status}
-          disabled={busy}
-          onChange={(e) => onStatus(ticket, e.target.value)}
-          aria-label="Ticket status"
-          className="text-sm px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-400 disabled:opacity-50"
-        >
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            value={ticket.status}
+            disabled={busy}
+            onChange={(e) => onStatus(ticket, e.target.value)}
+            aria-label="Ticket status"
+            className="appearance-none text-sm pl-3 pr-9 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-400 disabled:opacity-50"
+          >
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500"
+          />
+        </div>
         {confirming ? (
           <span className="inline-flex items-center gap-2">
             <button
