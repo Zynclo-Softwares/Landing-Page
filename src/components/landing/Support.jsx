@@ -85,7 +85,7 @@ export default function Support() {
   };
 
   return (
-    <section id="support" className="relative isolate overflow-hidden py-24 sm:py-32" aria-labelledby="support-title">
+    <section id="support" className="relative isolate py-24 sm:py-32" aria-labelledby="support-title">
       <SeaScene />
 
       <div className="mx-auto max-w-2xl px-5 sm:px-8">

@@ -221,6 +221,10 @@
     stroke-linejoin: round;
   }
 
+  .tech-icon {
+    @apply absolute opacity-20 dark:opacity-30;
+  }
+
   .twinkle {
     opacity: 0.35;
   }

@@ -1,9 +1,12 @@
 import ProductCard from "./ProductCard";
+import TechScene from "./TechScene";
 import { PRODUCTS } from "./products";
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32" aria-labelledby="about-title">
+    <section id="about" className="relative isolate py-24 sm:py-32" aria-labelledby="about-title">
+      <TechScene />
+
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="reveal max-w-2xl">
           <p className="eyebrow">Our projects</p>
