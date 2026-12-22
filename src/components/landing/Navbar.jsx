@@ -4,6 +4,7 @@ import { Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import ThemeToggle from "../theme/ThemeToggle";
 import Logo from "./Logo";
+import MusicToggle from "./MusicToggle";
 
 // Flip to true for the next beta to show "Become a Tester". The popup loads on first open.
 const WAITLIST_OPEN = false;
@@ -32,7 +33,10 @@ export default function Navbar() {
               Become a Tester
             </button>
           )}
-          <ThemeToggle />
+          <div className="flex items-center">
+            <MusicToggle />
+            <ThemeToggle />
+          </div>
         </div>
       </div>
 
