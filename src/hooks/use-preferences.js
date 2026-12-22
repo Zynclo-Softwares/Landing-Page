@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
-// Theme and motion live as classes on <html>, set before first paint by the
-// inline script in index.html. These hooks read and change them.
+// The theme lives as a class on <html>, set before first paint by the inline
+// script in index.html. This hook reads and changes it.
 const listeners = new Set()
 const notify = () => listeners.forEach((fn) => fn())
 
@@ -61,15 +61,4 @@ export function useDarkMode() {
     applyTheme(!dark)
   }
   return [dark, toggle]
-}
-
-/** @returns {[boolean, () => void]} */
-export function useMotionPaused() {
-  const paused = useSyncExternalStore(subscribe, hasClass('motion-paused'), onServer)
-  const toggle = () => {
-    save('motion', paused ? 'running' : 'paused')
-    document.documentElement.classList.toggle('motion-paused', !paused)
-    notify()
-  }
-  return [paused, toggle]
 }

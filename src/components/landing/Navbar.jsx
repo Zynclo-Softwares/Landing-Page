@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from "react";
 import { createPortal } from "react-dom";
 import { Zap } from "lucide-react";
 import { Link } from "react-router-dom";
-import MotionToggle from "../theme/MotionToggle";
 import ThemeToggle from "../theme/ThemeToggle";
 import Logo from "./Logo";
 
@@ -33,7 +32,6 @@ export default function Navbar() {
               Become a Tester
             </button>
           )}
-          <MotionToggle className="hidden min-[350px]:inline-flex" />
           <ThemeToggle />
         </div>
       </div>

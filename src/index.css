@@ -376,10 +376,6 @@
     animation: shimmer 9s ease-in-out infinite alternate;
   }
 
-  .motion-paused .scene * {
-    animation-play-state: paused;
-  }
-
   /* Slides open where the browser can animate to auto height, opens instantly elsewhere. */
   @supports (interpolate-size: allow-keywords) {
     .product-features {

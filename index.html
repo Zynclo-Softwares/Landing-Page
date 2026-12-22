@@ -28,7 +28,6 @@
           var dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
           root.classList.toggle("dark", dark);
           root.style.colorScheme = dark ? "dark" : "light";
-          if (localStorage.getItem("motion") === "paused") root.classList.add("motion-paused");
         } catch (e) {}
       })();
     </script>
