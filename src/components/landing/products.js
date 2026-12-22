@@ -26,6 +26,8 @@ export const PRODUCTS = [
     links: [
       { label: "App Store", href: APP_STORE, primary: true },
       { label: "Google Play", href: GOOGLE_PLAY, primary: true },
+    ],
+    legal: [
       { label: "Terms", to: "/pledgeproof/terms" },
       { label: "Privacy", to: "/pledgeproof/privacy" },
     ],

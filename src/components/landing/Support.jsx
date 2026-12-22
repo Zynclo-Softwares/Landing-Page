@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
+import AquariumScene from "./AquariumScene";
 
 const REDIS_URL = "https://musical-zebra-80134.upstash.io";
 const EMPTY = { name: "", email: "", message: "" };
@@ -11,36 +12,6 @@ async function sendMessage(form) {
   await redis.set(
     `support:${Date.now()}`,
     JSON.stringify({ ...form, status: "On hold", submitted_at: new Date().toISOString() })
-  );
-}
-
-/** Decorative line art. All motion is CSS, on transform and opacity only. */
-function SeaScene() {
-  return (
-    <div className="scene" aria-hidden="true">
-      <div className="support-glow" />
-      <svg className="doodle float right-[4%] top-3 sm:top-[14%]" width="120" height="66" viewBox="0 0 90 50">
-        <path d="M10 28 Q30 10 60 22 Q72 26 80 20 Q72 34 60 30 Q30 40 10 28Z M6 28 L2 18 L10 24Z M6 28 L2 38 L10 32Z M36 14 Q38 8 40 6 Q42 8 44 14" />
-        <circle cx="26" cy="24" r="2" />
-      </svg>
-      <svg className="doodle float bottom-[10%] left-[4%] hidden [animation-delay:-3s] md:block" width="72" height="84" viewBox="0 0 60 70">
-        <ellipse cx="30" cy="24" rx="18" ry="16" />
-        <circle cx="22" cy="20" r="2.5" />
-        <circle cx="38" cy="20" r="2.5" />
-        <path d="M14 38Q9 52 12 65M22 40Q27 53 24 65M30 40Q25 53 28 65M38 40Q43 53 40 65M46 38Q41 52 44 65" />
-      </svg>
-      <svg className="doodle float left-[6%] top-[22%] hidden [animation-delay:-5s] md:block" width="52" height="71" viewBox="0 0 44 60">
-        <path d="M4 20 Q4 4 22 4 Q40 4 40 20 Q40 30 22 30 Q4 30 4 20Z M10 30Q14 44 10 58M16 30Q12 44 16 58M22 30Q26 44 22 58M28 30Q24 44 28 58M34 30Q38 44 34 58" />
-      </svg>
-      <svg className="doodle float bottom-[24%] right-[7%] hidden [animation-delay:-7s] md:block" width="62" height="37" viewBox="0 0 50 30">
-        <ellipse cx="22" cy="15" rx="16" ry="9" />
-        <path d="M38 15 L50 5 L50 25Z" />
-        <circle cx="12" cy="13" r="2" />
-      </svg>
-      {[8, 13, 86, 91, 95].map((x, i) => (
-        <span key={x} className="bubble" style={{ left: `${x}%`, animationDelay: `${i * -2.3}s`, width: 8 + i * 2, height: 8 + i * 2 }} />
-      ))}
-    </div>
   );
 }
 
@@ -85,11 +56,11 @@ export default function Support() {
   };
 
   return (
-    <section id="support" className="relative isolate py-24 sm:py-32" aria-labelledby="support-title">
-      <SeaScene />
+    <section id="support" className="relative isolate pb-60 pt-24 sm:pb-64 sm:pt-32" aria-labelledby="support-title">
+      <AquariumScene />
 
       <div className="mx-auto max-w-2xl px-5 sm:px-8">
-        <div className="reveal text-center">
+        <div className="reveal calm-water text-center">
           <p className="eyebrow">Support</p>
           <h2 id="support-title" className="section-title">Get in touch.</h2>
           <p className="mt-4 text-balance text-lg leading-relaxed text-slate-600 dark:text-slate-400">

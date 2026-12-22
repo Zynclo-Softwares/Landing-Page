@@ -7,14 +7,6 @@ function ProductLink({ link, product }) {
   // Several cards have a "Website" link, so the name says which product it opens.
   const context = <span className="sr-only"> for {product}</span>;
 
-  if (link.to) {
-    return (
-      <Link to={link.to} className={className}>
-        {link.label}
-        {context}
-      </Link>
-    );
-  }
   return (
     <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
       {link.icon && <link.icon className="h-4 w-4" aria-hidden="true" />}
@@ -27,7 +19,7 @@ function ProductLink({ link, product }) {
 }
 
 export default function ProductCard({ product, wide }) {
-  const { id, name, accent, status, kind, icon, description, features, links } = product;
+  const { id, name, accent, status, kind, icon, description, features, links, legal } = product;
 
   return (
     <li className={`reveal flex ${wide ? "lg:col-span-3" : "lg:col-span-2"}`}>
@@ -41,6 +33,17 @@ export default function ProductCard({ product, wide }) {
                 {name}
               </h3>
               <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{kind}</p>
+              {legal && (
+                <ul role="list" className="mt-2 flex flex-wrap gap-1.5">
+                  {legal.map((page) => (
+                    <li key={page.to}>
+                      <Link to={page.to} className="legal-badge">
+                        {page.label}<span className="sr-only"> for {name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <span className="product-status">{status}</span>
           </div>
