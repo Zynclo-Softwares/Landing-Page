@@ -49,7 +49,8 @@ function SpaceScene() {
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden pb-16 pt-28" aria-labelledby="hero-title">
+    // Anchored from the top, not centred: centred text would move as the rest of the HTML streams in.
+    <section className="relative isolate min-h-[min(100svh,58rem)] overflow-hidden pb-16 pt-[clamp(7rem,22svh,13rem)]" aria-labelledby="hero-title">
       <SpaceScene />
 
       <div className="mx-auto w-full max-w-5xl px-5 text-center sm:px-8">
