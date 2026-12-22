@@ -1,34 +1,24 @@
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ThemeToggle from "../components/theme/ThemeToggle";
 
 export default function PrivacyPolicy() {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 100);
-    }
-  }, [hash]);
-
   return (
     <div className="min-h-screen bg-[#fafafa] dark:bg-slate-950">
       {/* Sticky Header */}
-      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 sticky top-0 z-10">
+      <header className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 sticky top-0 z-10">
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center gap-4">
           <Link to="/" className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white active:text-slate-800 dark:active:text-slate-200 transition-colors px-2 py-1 -mx-2 rounded touch-target">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Back</span>
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            Back
           </Link>
           <span className="text-slate-200 dark:text-slate-700">|</span>
           <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Privacy & Data Deletion</span>
           <ThemeToggle className="ml-auto" />
         </div>
-      </div>
+      </header>
 
-      <div className="max-w-3xl mx-auto px-6 py-16">
+      <main className="max-w-3xl mx-auto px-6 py-16">
         {/* Hero */}
         <div className="mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-5">
@@ -195,7 +185,7 @@ export default function PrivacyPolicy() {
               <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100 mb-3">To request account deletion:</h3>
               <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-sm shrink-0">1</div>
-                <p className="text-slate-600 dark:text-slate-300 text-sm pt-1">Send a message using the <strong>Support form</strong> on our website or email us directly at <a href="mailto:support@zynclo.com" className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">support@zynclo.com</a> with the subject line <strong>"Account Deletion Request"</strong>.</p>
+                <p className="text-slate-600 dark:text-slate-300 text-sm pt-1">Send a message using the <Link to="/#support" className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Support form</Link> on our website or email us directly at <a href="mailto:support@zynclo.com" className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">support@zynclo.com</a> with the subject line <strong>"Account Deletion Request"</strong>.</p>
               </div>
             </div>
 
@@ -255,7 +245,7 @@ export default function PrivacyPolicy() {
         {/* Contact */}
         <div className="mt-6 p-8 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
           <h2 className="text-xl font-semibold mb-1">Contact Us</h2>
-          <p className="text-indigo-200 text-sm mb-5">Questions about your privacy or data? We're here to help.</p>
+          <p className="text-indigo-100 text-sm mb-5">Questions about your privacy or data? We're here to help.</p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a href="mailto:support@zynclo.com" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-medium transition-colors">
               ✉️ support@zynclo.com
@@ -266,8 +256,8 @@ export default function PrivacyPolicy() {
           </div>
         </div>
 
-        <p className="text-center text-xs text-slate-400 mt-10">© 2026 Zynclo. All rights reserved.</p>
-      </div>
+        <p className="text-center text-sm text-slate-600 dark:text-slate-400 mt-10">© 2026 Zynclo. All rights reserved.</p>
+      </main>
     </div>
   );
 }
@@ -291,7 +281,7 @@ function SectionCard({ number, title, children }) {
 }
 
 function SubHeading({ children, className = "" }) {
-  return <h3 className={`text-xs font-bold uppercase tracking-widest text-indigo-500 dark:text-indigo-400 mb-2 ${className}`}>{children}</h3>;
+  return <h3 className={`text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2 ${className}`}>{children}</h3>;
 }
 
 function DataList({ items }) {

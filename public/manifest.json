@@ -1,11 +1,16 @@
 {
   "name": "Zynclo",
   "short_name": "Zynclo",
+  "description": "Creative, one-of-a-kind apps that actually make a difference.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#fafafa",
+  "theme_color": "#4f46e5",
   "icons": [
-    { "src": "/assets/zynclo-icon.png", "sizes": "1024x1024", "type": "image/png" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

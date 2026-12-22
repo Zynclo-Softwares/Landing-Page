@@ -1,0 +1,29 @@
+export const SITE_URL = 'https://zynclo.com'
+
+const DEFAULT_DESCRIPTION =
+  'Zynclo builds creative, one-of-a-kind apps that actually make a difference: PledgeProof, Just Apply, Zoomify, Fitbit and Tomato Playroom.'
+
+// Head metadata for each route. `prerender` pages ship as full HTML, the rest as an empty shell.
+export const PAGES = {
+  '/': {
+    title: 'Zynclo | Software that surprises',
+    description: DEFAULT_DESCRIPTION,
+    prerender: true,
+  },
+  '/pledgeproof/terms': {
+    title: 'Terms & Conditions | PledgeProof by Zynclo',
+    description: 'The terms that apply when you use PledgeProof, the AI-powered accountability app by Zynclo.',
+    prerender: true,
+  },
+  '/pledgeproof/privacy': {
+    title: 'Privacy & Data Deletion | PledgeProof by Zynclo',
+    description: 'What data PledgeProof collects, how it is used, and how to delete your account and data.',
+    prerender: true,
+  },
+  '/support': { title: 'Support | Zynclo', description: DEFAULT_DESCRIPTION, noindex: true },
+  '/tickets': { title: 'Tickets | Zynclo', description: 'Zynclo support tickets.', noindex: true },
+}
+
+export const NOT_FOUND = { title: 'Page not found | Zynclo', description: DEFAULT_DESCRIPTION, noindex: true }
+
+export const pageFor = (pathname) => PAGES[pathname.replace(/\/+$/, '') || '/'] || NOT_FOUND

@@ -2,33 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/assets/zynclo-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--page-meta-->
+    <title>Zynclo | Software that surprises</title>
+    <!--/page-meta-->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Zynclo</title>
-    <meta name="description" content="software that surprises." />
-    <meta property="og:title" content="Zynclo" />
-    <meta property="og:description" content="software that surprises." />
-    <meta property="og:image" content="https://zynclo.com/assets/zynclo-icon.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://zynclo.com/assets/zynclo-icon.png" />
-    <meta name="twitter:title" content="Zynclo" />
-    <meta name="twitter:description" content="software that surprises." />
     <meta name="google-site-verification" content="ekW_O6SyQ08OQlXiT93sUR9rcrd6xjhNGNZLNAolyVg" />
     <script>
       (function () {
+        // Old links used hash routes (/#/support). Send them to the real page.
+        if (location.hash.indexOf("#/") === 0) {
+          var path = "/" + location.hash.slice(2).replace(/^\/+/, "");
+          if (/^\/(home)?$/i.test(path)) history.replaceState(null, "", "/");
+          else location.replace(path);
+        }
+        var root = document.documentElement;
         try {
           var t = localStorage.getItem("theme");
-          var dark = t === "dark" || ((!t || t === "system") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          var root = document.documentElement;
-          if (dark) root.classList.add("dark");
+          var dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+          root.classList.toggle("dark", dark);
           root.style.colorScheme = dark ? "dark" : "light";
+          if (localStorage.getItem("motion") === "paused") root.classList.add("motion-paused");
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

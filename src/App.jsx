@@ -1,26 +1,55 @@
-import { ThemeProvider } from 'next-themes';
-import { HashRouter, Route, Routes } from 'react-router-dom';
-import PageNotFound from './lib/PageNotFound';
+import { lazy, Suspense, useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { pageFor } from './lib/pages';
 import Home from './pages/Home';
-import TermsAndConditions from './pages/TermsAndConditions';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import Support from './pages/Support';
-import Tickets from './pages/Tickets';
+
+const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const Tickets = lazy(() => import('./pages/Tickets'));
+const PageNotFound = lazy(() => import('./lib/PageNotFound'));
+
+function RouteEffects() {
+  const { key, pathname, hash } = useLocation();
+  const navigation = useNavigationType();
+
+  useEffect(() => {
+    document.title = pageFor(pathname).title;
+  }, [pathname]);
+
+  useEffect(() => {
+    // First loads and back/forward keep the position the browser already restored.
+    if (navigation === 'POP') return;
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // Keep the raw value when it is not valid percent-encoding.
+    }
+    document.getElementById(id)?.scrollIntoView();
+  }, [key, pathname, hash, navigation]);
+
+  return null;
+}
 
 export default function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <HashRouter>
+    <>
+      <RouteEffects />
+      <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/Home" element={<Home />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
+          <Route path="/support" element={<Navigate to="/#support" replace />} />
           <Route path="/pledgeproof/terms" element={<TermsAndConditions />} />
           <Route path="/pledgeproof/privacy" element={<PrivacyPolicy />} />
-          <Route path="/support" element={<Support />} />
           <Route path="/tickets" element={<Tickets />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
-      </HashRouter>
-    </ThemeProvider>
+      </Suspense>
+    </>
   );
 }

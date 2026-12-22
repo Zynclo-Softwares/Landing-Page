@@ -76,7 +76,7 @@ function PasswordGate({ onUnlock }) {
   };
 
   return (
-    <div className="max-w-sm mx-auto px-6 py-24">
+    <main className="max-w-sm mx-auto px-6 py-24">
       <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
         <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-5">
           <Lock className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -84,16 +84,17 @@ function PasswordGate({ onUnlock }) {
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-1">Tickets</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Enter the password to manage support tickets.</p>
         <form onSubmit={submit} className="space-y-4">
+          <label htmlFor="tickets-password" className="block text-sm font-medium text-slate-800 dark:text-slate-200">Password</label>
           <input
+            id="tickets-password"
             type="password"
             autoFocus
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-slate-900 dark:text-slate-50 placeholder-slate-400 dark:placeholder-slate-500 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10"
+            className="field !mt-2"
           />
-          {error && <p className="text-sm text-red-500">{error}</p>}
+          <div role="alert">{error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}</div>
           <button
             type="submit"
             disabled={busy || !password}
@@ -103,7 +104,7 @@ function PasswordGate({ onUnlock }) {
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -128,14 +129,14 @@ function TicketCard({ ticket, onStatus, onDelete, busy }) {
       </div>
       <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-wrap break-words mb-4">{ticket.message}</p>
       <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-        <span className="text-xs text-slate-400 dark:text-slate-500 mr-auto">{formatDate(ticket.submitted_at)}</span>
+        <span className="text-xs text-slate-600 dark:text-slate-400 mr-auto">{formatDate(ticket.submitted_at)}</span>
         <div className="relative">
           <select
             value={ticket.status}
             disabled={busy}
             onChange={(e) => onStatus(ticket, e.target.value)}
-            aria-label="Ticket status"
-            className="appearance-none text-sm pl-3 pr-9 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-400 disabled:opacity-50"
+            aria-label={`Status of ticket from ${ticket.name || "unknown sender"}`}
+            className="appearance-none text-sm pl-3 pr-9 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-50"
           >
             {STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -171,7 +172,7 @@ function TicketCard({ ticket, onStatus, onDelete, busy }) {
             type="button"
             disabled={busy}
             onClick={() => setConfirming(true)}
-            aria-label="Delete ticket"
+            aria-label={`Delete ticket from ${ticket.name || "unknown sender"}`}
             className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 disabled:opacity-50 transition-colors"
           >
             <Trash2 className="w-4 h-4" />
@@ -191,13 +192,6 @@ export default function Tickets() {
   const [filter, setFilter] = useState("All");
 
   const redis = useMemo(() => (token ? adminClient(token) : null), [token]);
-
-  useEffect(() => {
-    document.title = "Tickets · Zynclo";
-    return () => {
-      document.title = "Zynclo";
-    };
-  }, []);
 
   const load = useCallback(async () => {
     if (!redis) return;
@@ -268,7 +262,7 @@ export default function Tickets() {
       {!token ? (
         <PasswordGate onUnlock={handleUnlock} />
       ) : (
-        <div className="max-w-5xl mx-auto px-6 py-12">
+        <main className="max-w-5xl mx-auto px-6 py-12">
           <div className="flex flex-wrap items-end gap-4 mb-8">
             <div className="mr-auto">
               <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-50 tracking-tight">
@@ -294,6 +288,7 @@ export default function Tickets() {
               <button
                 key={s}
                 type="button"
+                aria-pressed={filter === s}
                 onClick={() => setFilter(s)}
                 className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
                   filter === s
@@ -307,7 +302,7 @@ export default function Tickets() {
           </div>
 
           {error && (
-            <div className="mb-6 p-4 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 text-sm text-red-700 dark:text-red-300">
+            <div role="alert" className="mb-6 p-4 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 text-sm text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
@@ -334,7 +329,7 @@ export default function Tickets() {
               ))}
             </div>
           )}
-        </div>
+        </main>
       )}
     </div>
   );
