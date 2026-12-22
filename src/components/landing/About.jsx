@@ -16,7 +16,7 @@ export default function About() {
           </p>
         </div>
 
-        <ul role="list" className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6 lg:gap-6">
+        <ul role="list" className="mt-12 grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-6 lg:gap-6">
           {PRODUCTS.map((product, i) => (
             <ProductCard key={product.id} product={product} wide={i < 2} />
           ))}
