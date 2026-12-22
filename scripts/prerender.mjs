@@ -54,10 +54,11 @@ function meta(path, page) {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:image" content="${SITE_URL}/assets/zynclo-share.jpg" />`,
+    `<meta property="og:image" content="${SITE_URL}/assets/zynclo-card.jpg" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Zynclo. Software that surprises." />`,
+    `<meta property="og:image:alt" content="The Zynclo logo as a glowing planet with five app icons in orbit. Software that surprises." />`,
     `<meta name="twitter:card" content="summary_large_image" />`
   );
   if (path === "/") tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`);
