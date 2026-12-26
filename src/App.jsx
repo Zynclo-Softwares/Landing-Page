@@ -5,6 +5,8 @@ import Home from './pages/Home';
 
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const DailyVideoUploader = lazy(() => import('./pages/DailyVideoUploader'));
+const DailyVideoUploaderPrivacy = lazy(() => import('./pages/DailyVideoUploaderPrivacy'));
 const Tickets = lazy(() => import('./pages/Tickets'));
 const PageNotFound = lazy(() => import('./lib/PageNotFound'));
 
@@ -46,6 +48,8 @@ export default function App() {
           <Route path="/support" element={<Navigate to="/#support" replace />} />
           <Route path="/pledgeproof/terms" element={<TermsAndConditions />} />
           <Route path="/pledgeproof/privacy" element={<PrivacyPolicy />} />
+          <Route path="/daily-video-uploader" element={<DailyVideoUploader />} />
+          <Route path="/daily-video-uploader/privacy" element={<DailyVideoUploaderPrivacy />} />
           <Route path="/tickets" element={<Tickets />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>

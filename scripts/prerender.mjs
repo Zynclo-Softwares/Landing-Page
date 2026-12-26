@@ -78,7 +78,10 @@ async function write(file, html) {
 
 for (const [path, page] of Object.entries(PAGES)) {
   const file = path === "/" ? "index.html" : `${path.slice(1)}.html`;
-  await write(file, build(path, page, page.prerender ? await render(path) : ""));
+  const html = build(path, page, page.prerender ? await render(path) : "");
+  await write(file, html);
+  // A page with pages below it shares its name with a folder, so the folder needs the page too.
+  if (path !== "/" && Object.keys(PAGES).some((other) => other.startsWith(`${path}/`))) await write(`${path.slice(1)}/index.html`, html);
 }
 
 // GitHub Pages serves 404.html for unknown URLs. The router then shows the right page.

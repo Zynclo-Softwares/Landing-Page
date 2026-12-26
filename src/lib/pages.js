@@ -20,6 +20,16 @@ export const PAGES = {
     description: 'What data PledgeProof collects, how it is used, and how to delete your account and data.',
     prerender: true,
   },
+  '/daily-video-uploader': {
+    title: 'Daily Video Uploader',
+    description: 'Daily Video Uploader is a personal desktop tool its owner uses to upload videos to their own YouTube channel.',
+    prerender: true,
+  },
+  '/daily-video-uploader/privacy': {
+    title: 'Privacy Policy | Daily Video Uploader',
+    description: 'What Google data Daily Video Uploader accesses, why, where it is stored, who it is shared with and how to delete it.',
+    prerender: true,
+  },
   '/support': { title: 'Support | Zynclo', description: DEFAULT_DESCRIPTION, noindex: true },
   '/tickets': { title: 'Tickets | Zynclo', description: 'Zynclo support tickets.', noindex: true },
 }
