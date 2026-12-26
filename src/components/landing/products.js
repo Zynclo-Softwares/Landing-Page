@@ -89,7 +89,7 @@ export const PRODUCTS = [
       { icon: Calendar, label: "AI-assisted session planning" },
       { icon: Utensils, label: "Snap a meal photo for calories & macros" },
     ],
-    links: [{ label: "Website", href: "https://fitbit.zynclo.com", primary: true }],
+    links: [{ label: "Website", href: "https://healthbot.zynclo.com", primary: true }],
   },
   {
     id: "tomato",
