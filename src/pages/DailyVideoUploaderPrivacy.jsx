@@ -61,6 +61,7 @@ export default function DailyVideoUploaderPrivacy() {
               "To change a video's privacy setting when the owner asks.",
             ]}
           />
+          <p>The app uses Google data only for these purposes and nothing else.</p>
         </Section>
 
         <Section title="Where data is stored">
@@ -81,13 +82,13 @@ export default function DailyVideoUploaderPrivacy() {
             ]}
           />
           <p>
-            The app does not send the login token or the video file to the AI model. The AI model may see still images from a video when it helps the owner make that video.
+            The app does not send the login token or the video file to the AI model. Videos are finished before the app is used, sometimes with help from an AI model. The app uploads them as they are and does not edit them.
           </p>
           <p>
             Chats go to the company that provides the AI model in use, which handles them under its own privacy policy. For Claude, this is the <External href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</External>. If a model is unavailable, the chat may go to another AI provider.
           </p>
           <p>
-            The assistant runs in an app called Jcode. Jcode saves chats on the owner&apos;s computer and may send usage data to its maker.
+            The assistant runs in an app called Jcode. Jcode saves chats on the owner&apos;s computer. It sends usage and performance data about AI sessions to its maker, but not the text of the chats.
           </p>
         </Section>
 
