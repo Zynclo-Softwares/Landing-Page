@@ -6,11 +6,13 @@ const WEBSITE = { '@id': `${SITE_URL}/#website` }
 
 // Facts search engines need that the product cards do not show as data. Every product needs an entry.
 // Google rejects an app without both a category and an OS. Use 'Any' for hosted and web apps.
+// `price` is the starting price in USD and is optional. Add it only when users can see or confirm it:
+// PledgeProof: store listings. Just Apply: free to install. Zoomify: free plan. Fitbit: open sign-up, no payments.
 const APPS = {
-  pledgeproof: { type: 'MobileApplication', category: 'LifestyleApplication', os: 'iOS, Android' },
-  'just-apply': { type: 'SoftwareApplication', category: 'BusinessApplication', os: 'macOS, Windows, Linux' },
-  zoomify: { type: 'SoftwareApplication', category: 'DeveloperApplication', os: 'Any' },
-  fitbit: { type: 'WebApplication', category: 'HealthApplication', os: 'Any' },
+  pledgeproof: { type: 'MobileApplication', category: 'LifestyleApplication', os: 'iOS, Android', price: 0 },
+  'just-apply': { type: 'SoftwareApplication', category: 'BusinessApplication', os: 'macOS, Windows, Linux', price: 0 },
+  zoomify: { type: 'SoftwareApplication', category: 'DeveloperApplication', os: 'Any', price: 0 },
+  fitbit: { type: 'WebApplication', category: 'HealthApplication', os: 'Any', price: 0 },
   tomato: { type: 'WebApplication', category: 'EducationalApplication', os: 'Any' },
 }
 
@@ -43,6 +45,7 @@ function app(product) {
     ...(product.icon.src && { image: SITE_URL + product.icon.src }),
     applicationCategory: facts.category,
     operatingSystem: facts.os,
+    ...(facts.price !== undefined && { offers: { '@type': 'Offer', price: facts.price, priceCurrency: 'USD' } }),
     featureList: product.features.filter((feature) => !feature.soon).map((feature) => feature.label),
     ...(others.length > 0 && { sameAs: others }),
     publisher: ORGANIZATION,
