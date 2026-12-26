@@ -15,7 +15,7 @@ export default function DailyVideoUploader() {
           <p>
             Daily Video Uploader uploads each video, with its title, description and tags, to the owner&apos;s YouTube channel through the YouTube Data API.
           </p>
-          <p>It can also check a video&apos;s status and change its privacy setting.</p>
+          <p>It can also check a video&apos;s status and change its title, description, tags, thumbnail and privacy setting.</p>
           <p>An AI assistant operates the tool on the owner&apos;s instructions. This is mainly Claude, but the owner can switch to any other AI model (LLM).</p>
         </Section>
         <Section title="Who it is for">

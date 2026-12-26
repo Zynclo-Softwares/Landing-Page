@@ -46,7 +46,7 @@ export default function DailyVideoUploaderPrivacy() {
           <List
             items={[
               "The channel's ID, name, handle and statistics, such as the number of videos.",
-              "A video's ID, title, status, privacy setting and processing details.",
+              "A video's ID, title, description, tags, status, privacy setting and processing details.",
             ]}
           />
           <p>It also receives a login token from Google, which lets it connect without a new login each time.</p>
@@ -58,7 +58,7 @@ export default function DailyVideoUploaderPrivacy() {
               "To upload the owner's videos with their title, description, tags and settings.",
               "To show which channel is connected.",
               "To check a video's status.",
-              "To change a video's privacy setting when the owner asks.",
+              "To change a video's title, description, tags, thumbnail or privacy setting when the owner asks.",
             ]}
           />
           <p>The app uses Google data only for these purposes and nothing else.</p>
@@ -77,12 +77,12 @@ export default function DailyVideoUploaderPrivacy() {
           </p>
           <List
             items={[
-              "The video's file path, title, description, tags and settings.",
+              "The video's title, description, tags and settings, and the file paths of the video and its thumbnail.",
               "The channel and video details that the app reads from YouTube.",
             ]}
           />
           <p>
-            The app does not send the login token or the video file to the AI model. Videos are finished before the app is used, sometimes with help from an AI model. The app uploads them as they are and does not edit them.
+            The app does not send the login token or the video file to the AI model. Videos and thumbnails are finished before the app is used, sometimes with help from an AI model. The app uploads them as they are and does not edit them.
           </p>
           <p>
             Chats go to the company that provides the AI model in use, which handles them under its own privacy policy. For Claude, this is the <External href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</External>. If a model is unavailable, the chat may go to another AI provider.
