@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
-import { pageFor } from './lib/pages';
+import { pageFor, SITE_URL } from './lib/pages';
 import Home from './pages/Home';
 
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
@@ -15,7 +15,11 @@ function RouteEffects() {
   const navigation = useNavigationType();
 
   useEffect(() => {
-    document.title = pageFor(pathname).title;
+    const page = pageFor(pathname);
+    document.title = page.title;
+    // Browsers share the canonical URL, so it has to follow in-app navigation.
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + (pathname.replace(/\/+$/, '') || '/'));
   }, [pathname]);
 
   useEffect(() => {

@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const server = fileURLToPath(new URL("../dist-ssr/", import.meta.url));
 
-const { render, PAGES, SITE_URL } = await import(pathToFileURL(`${server}entry-server.js`).href);
+const { render, structuredData, PAGES, SITE_URL } = await import(pathToFileURL(`${server}entry-server.js`).href);
 const template = await readFile(`${dist}index.html`, "utf8");
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -24,22 +24,6 @@ async function inlineCss(html) {
   return html.replace(link[0], () => `<style>${css.trim()}</style>`);
 }
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Zynclo",
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/icons/icon-512.png`,
-      email: "support@zynclo.com",
-      sameAs: ["https://www.linkedin.com/company/zynclo", "https://github.com/Zynclo-Softwares"],
-    },
-    { "@type": "WebSite", name: "Zynclo", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#organization` } },
-  ],
-};
-
 function meta(path, page) {
   const title = escape(page.title);
   const description = escape(page.description);
@@ -47,21 +31,25 @@ function meta(path, page) {
   if (page.noindex) return [...tags, `<meta name="robots" content="noindex" />`].join("\n    ");
 
   const url = SITE_URL + path;
+  const socialTitle = escape(page.socialTitle ?? page.title);
   tags.push(
     `<link rel="canonical" href="${url}" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Zynclo" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:title" content="${socialTitle}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:image" content="${SITE_URL}/assets/zynclo-card.jpg" />`,
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="The Zynclo logo as a glowing planet with five app icons in orbit. Software that surprises." />`,
-    `<meta name="twitter:card" content="summary_large_image" />`
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    // "<" is escaped so no text can close the script tag early.
+    `<script type="application/ld+json">${JSON.stringify(structuredData(path)).replace(/</g, "\\u003c")}</script>`
   );
-  if (path === "/") tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`);
   return tags.join("\n    ");
 }
 

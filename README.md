@@ -17,6 +17,7 @@ Run `npm run lint`, `npm run typecheck` and `npm run build` before publishing. U
 
 - Pages have real URLs (`/pledgeproof/privacy`, `/pledgeproof/terms`, `/support` and `/tickets`). Old hash links such as `/#/pledgeproof/privacy` redirect to them from a small script in `index.html`.
 - `npm run build` also runs `scripts/prerender.mjs`. It writes one HTML file per route with the content, metadata and CSS already inside, plus `404.html` and `sitemap.xml`. Routes and their metadata live in `src/lib/pages.js`. A new page needs an entry there and a route in `src/App.jsx`.
+- Search engine data (schema.org JSON-LD for the company, products, pages and breadcrumbs) is built in `src/lib/structured-data.js`. A new product needs an entry in `APPS` there, or the build stops.
 - Anything rendered on a prerendered page must give the same output on the server and in the browser. Avoid `window` and `Math.random()` during render.
 - Products are listed in `src/components/landing/products.js`. Give a product a `legal` list to show its Terms and Privacy badges on the card.
 - The "Become a Tester" button is off between betas. Set `WAITLIST_OPEN` in `Navbar.jsx` to show it.

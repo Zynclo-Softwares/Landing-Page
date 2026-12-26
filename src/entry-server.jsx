@@ -5,6 +5,7 @@ import { StaticRouter } from 'react-router-dom/server'
 import App from '@/App.jsx'
 
 export { PAGES, SITE_URL } from '@/lib/pages'
+export { structuredData } from '@/lib/structured-data'
 
 /** Renders a route to HTML once every lazy page has loaded. */
 export function render(url) {
