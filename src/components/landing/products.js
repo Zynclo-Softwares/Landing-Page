@@ -73,8 +73,8 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: "fitbit",
-    name: "Fitbit",
+    id: "healthbot",
+    name: "HealthBot",
     accent: "emerald",
     status: "v1.0",
     kind: "Web app",

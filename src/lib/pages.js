@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://zynclo.com'
 
 const DEFAULT_DESCRIPTION =
-  'Zynclo builds creative apps: PledgeProof for accountability, Just Apply for job hunting, Zoomify for AI agents, Fitbit for workouts, Tomato Playroom for kids.'
+  'Zynclo builds creative apps: PledgeProof for accountability, Just Apply for job hunting, Zoomify for AI agents, HealthBot for workouts, Tomato Playroom for kids.'
 
 // Head metadata for each route. `prerender` pages ship as full HTML, the rest as an empty shell.
 // `title` is for search results and tabs. `socialTitle` replaces it on link previews.
