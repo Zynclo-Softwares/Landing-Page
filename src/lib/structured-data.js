@@ -5,10 +5,11 @@ const ORGANIZATION = { '@id': `${SITE_URL}/#organization` }
 const WEBSITE = { '@id': `${SITE_URL}/#website` }
 
 // Facts search engines need that the product cards do not show as data. Every product needs an entry.
+// Google rejects an app without both a category and an OS. Use 'Any' for hosted and web apps.
 const APPS = {
   pledgeproof: { type: 'MobileApplication', category: 'LifestyleApplication', os: 'iOS, Android' },
   'just-apply': { type: 'SoftwareApplication', category: 'BusinessApplication', os: 'macOS, Windows, Linux' },
-  zoomify: { type: 'SoftwareApplication', category: 'DeveloperApplication' },
+  zoomify: { type: 'SoftwareApplication', category: 'DeveloperApplication', os: 'Any' },
   fitbit: { type: 'WebApplication', category: 'HealthApplication', os: 'Any' },
   tomato: { type: 'WebApplication', category: 'EducationalApplication', os: 'Any' },
 }
@@ -28,7 +29,7 @@ const website = { '@type': 'WebSite', ...WEBSITE, name: 'Zynclo', url: `${SITE_U
 
 function app(product) {
   const facts = APPS[product.id]
-  if (!facts) throw new Error(`Add "${product.id}" to APPS in src/lib/structured-data.js`)
+  if (!facts?.category || !facts.os) throw new Error(`Add "${product.id}" with a category and os to APPS in src/lib/structured-data.js`)
 
   const website = product.links.find((link) => link.label === 'Website')
   const others = product.links.filter((link) => link !== website).map((link) => link.href)
@@ -41,7 +42,7 @@ function app(product) {
     ...(product.icon.webp && { image: `${SITE_URL}${product.icon.webp}-256.webp` }),
     ...(product.icon.src && { image: SITE_URL + product.icon.src }),
     applicationCategory: facts.category,
-    ...(facts.os && { operatingSystem: facts.os }),
+    operatingSystem: facts.os,
     featureList: product.features.filter((feature) => !feature.soon).map((feature) => feature.label),
     ...(others.length > 0 && { sameAs: others }),
     publisher: ORGANIZATION,
